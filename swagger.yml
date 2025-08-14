@@ -1,0 +1,221 @@
+swagger: "2.0"
+
+info:
+  title: E-Commerce API
+  version: 1.0.0
+  description: This is a simple E-Commerce REST API built with an Express application layer and PostgreSQL data layer
+
+basePath: "/"
+
+paths:
+  /auth/register:
+    post:
+      summary: Register a new user
+      description: Register a new user
+      parameters:
+        - name: email
+          description: Email of the user to register
+          required: true
+          schema:
+            type: varchar
+            maxLength: 20
+        - name: password
+          description: Password of the user to register
+          required: true
+          schema:
+            type: varchar
+            maxLength: 20
+        - name: first_name
+          description: First name of the user to register
+          required: true
+          schema:
+            type: varchar
+            maxLength: 20
+        - name: last_name
+          description: Last name of the user to register
+          required: true
+          schema:
+            type: varchar
+            maxLength: 20
+      responses:
+        200:
+          description: 200 Success
+        401:
+          description: 409 Conflict
+        500:
+          description: 500 Internal Server Error
+  /auth/login:
+    post:
+      summary: Login to a user account
+      description: Login to a user account
+      parameters:
+        - name: email
+          description: Email of the user to login
+          required: true
+          schema:
+            type: varchar
+            maxLength: 20
+        - name: password
+          description: Password of the user to login
+          required: true
+          schema:
+            type: varchar
+            maxLength: 20
+      responses:
+        200:
+          description: 200 Success
+        401:
+          description: 401 Authorized
+        500:
+          description: 500 Internal Server Error
+  /user/:id:
+    get:
+      summary: Retrieve a user with the specified ID
+      description: Retrieve a user with the specified ID
+      parameters:
+        - name: id
+          description: id of the user to retrieve
+          requried: true
+          schema:
+            type: integer
+            items: int64
+      responses:
+        200:
+          description: 200 Success
+        404:
+          description: 404 Not Found
+        500:
+          description: 500 Internal Server Error
+    update:
+      summary: Update a user with the specified ID
+      description: Update a user with the specified ID
+      parameters:
+        - name: email
+          description: Email of the user to update
+          required: true
+          schema:
+            type: varchar
+            maxLength: 20
+        - name: password
+          description: Password of the user to update
+          required: true
+          schema:
+            type: varchar
+            maxLength: 20
+        - name: first_name
+          description: First name of the user to update
+          required: true
+          schema:
+            type: varchar
+            maxLength: 20
+        - name: last_name
+          description: Last name of the user to update
+          required: true
+          schema:
+            type: varchar
+            maxLength: 20
+      responses:
+        200:
+          description: 200 Success
+        404:
+          description: 404 Not Found
+  /product/:id:
+    get:
+      summary: Retrieve the product with the specified ID
+      description: Retrieve the product with the specified ID
+      paramters:
+        - name: id
+          description: ID of the product to retrieve
+          required: true
+          schema:
+            type: integer
+            items: int64
+      responses:
+        200:
+          description: 200 Success
+        404:
+          description: 404 Not Found
+        500:
+          description: 500 Internal Server Error
+  /product/:category:
+    get:
+      summary: Retrieve products with the specified category
+      description: Retrieve products with the specified category
+      parameters:
+        - name: id
+          description: ID of the product to retrieve
+          required: true
+          schema:
+            type: integer
+            items: int64
+      responses:
+        200:
+          description: 200 Success
+        404:
+          description: 404 Not Found
+        500:
+          description: 500 Internal Server Error
+  /order:
+    summary: Retrieve all orders from the current user
+    description: Retrieve all orders from the current user
+    response:
+      200:
+        description: 200 Success
+      500:
+        description: 500 Internal Server Error
+  /order/:orderId:
+    get: 
+      summary: Retrieve the order with the specified ID
+      description: Retrieve the order with the specified ID
+      response:
+        200:
+          description: 200 Success
+        500:
+          description: 500 Internal Server Error
+  /cart:
+    get:
+      summary: Retrieves the cart of the current user
+      description: Retrieves the cart of the current user
+      responses:
+        200:
+          description: 200 Success
+        500:
+          description: 500 Internal Server Error
+    post:
+      summary: Creates a new cart of the user with the current id
+      description: Creates a new cart of the user with the current id 
+      responses:
+        200:
+          description: 200 Success
+        500:
+          description: 500 Internal Server Error
+  /cart/cartItem/:
+    get:
+      summary: Retrieves all items in the cart of the current user
+      describe: Retrieves all items in the cart of the current user
+      responses:
+        200:
+          description: 200 Success
+        500:
+          description: 500 Internal Server Error
+    post:
+      summary: Creates a cart item in the current user's cart
+      describe: Creates a cart item in the current user's cart
+      responses:
+        200:
+          description: 200 Success
+        500:
+          description: 500 Internal Server Error
+  /cart/cartItem/:cartItemID:
+    get:
+      summary: Retrieves the item with the specified id in the cart of the current user
+      describe: Retrieves the item with the specified id in the cart of the current user
+      responses:
+        200:
+          description: 200 Success
+        500:
+          description: 500 Internal Server Error
+
+
+
+          

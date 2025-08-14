@@ -1,0 +1,19 @@
+{
+  "name": "e-commerceapi",
+  "version": "1.0.0",
+  "description": "E-Commerce API",
+  "main": "index.js",
+  "scripts": {
+    "test": "test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Quashnock/E-CommerceAPI.git"
+  },
+  "author": "Quashnock",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Quashnock/E-CommerceAPI/issues"
+  },
+  "homepage": "https://github.com/Quashnock/E-CommerceAPI#readme"
+}
